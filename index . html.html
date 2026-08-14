@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish Thiyagarajan — Mechanical Engineer &amp; IoT Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14181C;
+    --bg-panel: #1B2027;
+    --line: #2B323B;
+    --paper: #EDE8DE;
+    --paper-dim: #B9B4AA;
+    --brass: #C08A4E;
+    --brass-bright: #E0A863;
+    --teal: #4E8C82;
+    --danger: #B65C4A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass); color:#14181C;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
+
+  /* Blueprint grid backdrop */
+  .grid-bg{
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.35;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .container{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    z-index:50;
+    background:rgba(20,24,28,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px; margin:0 auto; padding:18px 32px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .nav-mark{
+    font-family:'Space Grotesk'; font-weight:700; font-size:1.05rem;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .nav-mark span.tag{
+    font-family:'JetBrains Mono'; font-size:0.65rem; color:var(--brass);
+    border:1px solid var(--brass); border-radius:3px; padding:2px 6px;
+    letter-spacing:0.08em;
+  }
+  .nav-links{display:flex; gap:32px; list-style:none;}
+  .nav-links a{
+    color:var(--paper-dim); text-decoration:none; font-size:0.88rem;
+    font-family:'JetBrains Mono'; letter-spacing:0.02em;
+    transition:color 0.2s;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--brass-bright);}
+  .nav-links a::before{
+    content:attr(data-num); color:var(--brass); margin-right:6px; font-size:0.75rem;
+  }
+
+  /* HERO */
+  header.hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    padding-top:100px;
+    padding-bottom:60px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--teal);
+    letter-spacing:0.12em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:''; width:32px; height:1px; background:var(--teal);
+  }
+  h1.name{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    font-weight:700;
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:900px;
+  }
+  h1.name .accent{color:var(--brass-bright);}
+  .role-line{
+    margin-top:26px;
+    font-size:clamp(1.05rem, 2vw, 1.35rem);
+    color:var(--paper-dim);
+    max-width:620px;
+    font-weight:400;
+  }
+  .hero-meta{
+    margin-top:44px;
+    display:flex; flex-wrap:wrap; gap:0;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{
+    flex:1; min-width:150px;
+    padding:18px 24px 18px 0;
+    border-right:1px solid var(--line);
+  }
+  .hero-meta div:last-child{border-right:none;}
+  .hero-meta .k{
+    font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--brass);
+    letter-spacing:0.08em; text-transform:uppercase; display:block; margin-bottom:6px;
+  }
+  .hero-meta .v{font-size:0.95rem; color:var(--paper);}
+
+  .cta-row{margin-top:40px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono'; font-size:0.82rem;
+    padding:13px 26px; border-radius:2px; text-decoration:none;
+    letter-spacing:0.03em; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--brass); color:#14181C; font-weight:500;}
+  .btn-primary:hover{background:var(--brass-bright);}
+  .btn-ghost{border-color:var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--brass); color:var(--brass-bright);}
+
+  /* SECTION SHARED */
+  section{padding:110px 0; border-bottom:1px solid var(--line); position:relative;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:18px; margin-bottom:56px;
+  }
+  .sec-num{font-family:'JetBrains Mono'; color:var(--brass); font-size:0.85rem;}
+  .sec-title{font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600;}
+  .sec-line{flex:1; height:1px; background:var(--line);}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid; grid-template-columns: 1.3fr 1fr; gap:64px;
+  }
+  .about-text p{color:var(--paper-dim); margin-bottom:18px; font-size:1.02rem; max-width:560px;}
+  .about-text p strong{color:var(--paper); font-weight:600;}
+  .spec-box{
+    background:var(--bg-panel); border:1px solid var(--line); padding:28px;
+    font-family:'JetBrains Mono'; font-size:0.85rem;
+  }
+  .spec-box .spec-title{color:var(--teal); margin-bottom:16px; letter-spacing:0.05em;}
+  .spec-row{display:flex; justify-content:space-between; padding:10px 0; border-top:1px dashed var(--line); color:var(--paper-dim);}
+  .spec-row:first-of-type{border-top:none;}
+  .spec-row span:last-child{color:var(--paper); text-align:right;}
+
+  /* CAPABILITIES */
+  .cap-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .cap-card{
+    background:var(--bg); padding:32px 28px; transition:background 0.25s;
+  }
+  .cap-card:hover{background:var(--bg-panel);}
+  .cap-icon{
+    width:38px; height:38px; border:1px solid var(--brass); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    color:var(--brass-bright); font-family:'JetBrains Mono'; font-size:0.8rem;
+  }
+  .cap-card h3{font-size:1.1rem; margin-bottom:10px; font-weight:600;}
+  .cap-card p{color:var(--paper-dim); font-size:0.92rem;}
+
+  /* PROJECTS */
+  .proj-list{display:flex; flex-direction:column;}
+  .proj-item{
+    display:grid; grid-template-columns: 90px 1fr auto;
+    gap:24px; align-items:start;
+    padding:28px 0; border-top:1px solid var(--line);
+    transition:padding-left 0.2s;
+  }
+  .proj-item:hover{padding-left:10px; border-color:var(--brass);}
+  .proj-item:last-child{border-bottom:1px solid var(--line);}
+  .proj-idx{font-family:'JetBrains Mono'; color:var(--brass); font-size:0.85rem; padding-top:4px;}
+  .proj-body h3{font-size:1.25rem; margin-bottom:8px; font-weight:600;}
+  .proj-body p{color:var(--paper-dim); font-size:0.92rem; max-width:560px;}
+  .proj-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .proj-tags span{
+    font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--teal);
+    border:1px solid var(--teal); padding:3px 8px; border-radius:2px;
+  }
+  .proj-status{
+    font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--paper-dim);
+    text-align:right; padding-top:6px; white-space:nowrap;
+  }
+
+  /* CONTACT */
+  .contact-wrap{
+    display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center;
+  }
+  .contact-wrap h2.big{
+    font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.08; font-weight:700;
+  }
+  .contact-wrap h2.big .accent{color:var(--brass-bright);}
+  .contact-list{list-style:none;}
+  .contact-list li{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; border-top:1px solid var(--line);
+  }
+  .contact-list li:last-child{border-bottom:1px solid var(--line);}
+  .contact-list .k{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--brass); text-transform:uppercase; letter-spacing:0.08em;}
+  .contact-list .v{font-size:1rem; color:var(--paper);}
+  .contact-list a.v{color:var(--paper); text-decoration:none;}
+  .contact-list a.v:hover{color:var(--brass-bright);}
+
+  footer{
+    padding:36px 0; text-align:center;
+    font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--paper-dim);
+  }
+
+  @media (max-width:820px){
+    .nav-links{display:none;}
+    .about-grid, .contact-wrap{grid-template-columns:1fr;}
+    .cap-grid{grid-template-columns:1fr;}
+    .proj-item{grid-template-columns:50px 1fr; grid-template-areas:"idx body" ". status";}
+    .proj-idx{grid-area:idx;}
+    .proj-body{grid-area:body;}
+    .proj-status{grid-area:status; text-align:left;}
+    .hero-meta div{min-width:120px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--brass-bright); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">HARISH T. <span class="tag">MECH · IOT</span></div>
+    <ul class="nav-links">
+      <li><a href="#about" data-num="01">About</a></li>
+      <li><a href="#capabilities" data-num="02">Capabilities</a></li>
+      <li><a href="#projects" data-num="03">Projects</a></li>
+      <li><a href="#contact" data-num="04">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">Mechanical Engineer &mdash; IoT &amp; Systems</p>
+    <h1 class="name">Harish<br><span class="accent">Thiyagarajan.</span></h1>
+    <p class="role-line">Mechanical engineering graduate with hands-on IoT project experience, building practical web tools on the side and pursuing roles across telecom, operations, and technical support in Tamil Nadu.</p>
+
+    <div class="hero-meta">
+      <div>
+        <span class="k">Based In</span>
+        <span class="v">Tamil Nadu, India</span>
+      </div>
+      <div>
+        <span class="k">Education</span>
+        <span class="v">B.E. Mechanical, Anna University</span>
+      </div>
+      <div>
+        <span class="k">Focus</span>
+        <span class="v">IoT Systems / Front-End Builds</span>
+      </div>
+      <div>
+        <span class="k">Status</span>
+        <span class="v">Open to Opportunities</span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Get In Touch →</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>Trained as a mechanical engineer, working at the edge of hardware and software.</strong> Harish holds a B.E. in Mechanical Engineering from Anna University, with additional credentials from M.I.E.T. Engineering College. His technical grounding extends into IoT — completed during an internship at Greensoft Groups and formalised in a conference paper on IoT-based coal safety monitoring.</p>
+        <p>Alongside the engineering track, he builds web projects independently — front-end tools, booking systems, and interactive demos — combining a mechanical engineer's structured problem-solving with a self-taught developer's curiosity for HTML, CSS, and JavaScript.</p>
+        <p>Currently focused on roles in BPO, voice process, data entry, and telecom across Tamil Nadu and Chennai, while continuing technical and web-based project work on the side.</p>
+      </div>
+      <div class="spec-box">
+        <div class="spec-title mono">// PROFILE_SPEC</div>
+        <div class="spec-row"><span>Degree</span><span>B.E. Mechanical Engg.</span></div>
+        <div class="spec-row"><span>Institution</span><span>Anna University</span></div>
+        <div class="spec-row"><span>Additional Credentials</span><span>M.I.E.T. Engg. College</span></div>
+        <div class="spec-row"><span>Internship</span><span>Greensoft Groups (IoT)</span></div>
+        <div class="spec-row"><span>Published Work</span><span>IoT Coal Safety Monitoring</span></div>
+        <div class="spec-row"><span>Region</span><span>Tamil Nadu, India</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Capabilities</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="cap-icon">⚙</div>
+        <h3>Mechanical Engineering</h3>
+        <p>Core engineering fundamentals from a B.E. programme, with applied coursework in mechatronics and systems design.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">◈</div>
+        <h3>IoT Systems</h3>
+        <p>Practical exposure to IoT through an industry internship and a published paper on sensor-based coal safety monitoring.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&lt;/&gt;</div>
+        <h3>Front-End Development</h3>
+        <p>Self-driven builds in HTML, CSS, and JavaScript — from interactive games to booking systems with API integrations.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">☎</div>
+        <h3>Voice &amp; Process Roles</h3>
+        <p>Actively pursuing BPO, voice process, and telecom positions, with an eye for clear communication and structured workflows.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">⌨</div>
+        <h3>Data Entry</h3>
+        <p>Completed a dedicated Data Entry Essentials certification, sharpening accuracy and speed for structured data work.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">✎</div>
+        <h3>Documentation</h3>
+        <p>Comfortable compiling technical reports, certificates, and structured coursework into clear, presentable formats.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Selected Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-list">
+      <div class="proj-item">
+        <div class="proj-idx">01</div>
+        <div class="proj-body">
+          <h3>IoT-Based Coal Safety Monitoring</h3>
+          <p>Conference paper and applied project exploring sensor-driven safety monitoring for coal environments, developed from internship work at Greensoft Groups.</p>
+          <div class="proj-tags"><span>IoT</span><span>Sensors</span><span>Safety Systems</span></div>
+        </div>
+        <div class="proj-status">RESEARCH</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-idx">02</div>
+        <div class="proj-body">
+          <h3>Multi-Tab Appointment Booking Site</h3>
+          <p>A front-end booking system with multiple tabs, wired up to EmailJS and an SMS API for confirmation notifications.</p>
+          <div class="proj-tags"><span>HTML/CSS/JS</span><span>EmailJS</span><span>SMS API</span></div>
+        </div>
+        <div class="proj-status">BUILT</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-idx">03</div>
+        <div class="proj-body">
+          <h3>IPL-Style Hand Cricket Game</h3>
+          <p>A browser-based hand cricket game built entirely in HTML, CSS, and JavaScript, styled after IPL match presentation.</p>
+          <div class="proj-tags"><span>JavaScript</span><span>Game Logic</span><span>UI Design</span></div>
+        </div>
+        <div class="proj-status">BUILT</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-idx">04</div>
+        <div class="proj-body">
+          <h3>Apartment Rental Listings Demo</h3>
+          <p>A simple HTML/CSS/JS front-end demo for long-term apartment rental listings, built as a portfolio showcase piece.</p>
+          <div class="proj-tags"><span>Front-End</span><span>Static Demo</span></div>
+        </div>
+        <div class="proj-status">IN PROGRESS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-wrap">
+      <h2 class="big">Let's talk about<br>your next <span class="accent">opening.</span></h2>
+      <ul class="contact-list">
+        <li><span class="k">Location</span><span class="v">Tamil Nadu, India</span></li>
+        <li><span class="k">Roles Sought</span><span class="v">BPO · Voice Process · Data Entry · Telecom</span></li>
+        <li><span class="k">Also Open To</span><span class="v">Front-End / Web Project Work</span></li>
+        <li><span class="k">Availability</span><span class="v">Immediate</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    HARISH THIYAGARAJAN &mdash; BUILT WITH PURPOSE.
+  </div>
+</footer>
+
+</body>
+</html>
